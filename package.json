@@ -1,0 +1,42 @@
+{
+  "name": "korea-local-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for AnswerPick (minmax10.com): Korean local data APIs — 51 everyday life fixes, visa & jeonse rules, travel and emergency rules, survey feeds and a JWKS audit. Free catalog and price checks; paid calls via a $19 API key or x402 (USDC on Base).",
+  "type": "module",
+  "bin": {
+    "korea-local-mcp": "src/index.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "smoke": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "korea",
+    "x402",
+    "api",
+    "troubleshooter",
+    "visa",
+    "jeonse",
+    "travel"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^3.25.0"
+  },
+  "optionalDependencies": {
+    "@x402/fetch": "2.34.0",
+    "viem": "^2.0.0"
+  }
+}
