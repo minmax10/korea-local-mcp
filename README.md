@@ -1,6 +1,7 @@
 # korea-local-mcp
 
 [![AnswerPick x402 API on x402-list](https://x402-list.com/badge/answerpick-x402-api.svg?data=uptime)](https://x402-list.com/services/answerpick-x402-api?utm_source=badge&utm_medium=referral&utm_campaign=embed)
+[![korea-local-mcp MCP server](https://glama.ai/mcp/servers/minmax10/korea-local-mcp/badges/score.svg)](https://glama.ai/mcp/servers/minmax10/korea-local-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-black)](https://modelcontextprotocol.io)
 
@@ -13,6 +14,11 @@ Connect it to **Claude Desktop, Claude Code, Cursor** or any MCP client and your
 - call any endpoint with a **$19 30-day API key pass** or **pay per call in USDC on Base (x402 v2)** — and when you have neither, get the decoded 402 terms and how to unlock the call.
 
 It is one small ESM file, two dependencies, no build step.
+
+### Try it online before installing
+
+- [korea-local-mcp on Glama](https://glama.ai/mcp/servers/minmax10/korea-local-mcp) — browse the server's tools and check its quality score.
+- [MCP Inspector](https://glama.ai/mcp/inspector) — test an MCP server online, no local install.
 
 ---
 
@@ -110,6 +116,42 @@ The first two answers are free (catalog + 402 terms). Paid answers need a key or
 
 ---
 
+## Pay per call with x402 (copy-paste)
+
+Step 1 — call any endpoint without paying. You get `402 Payment Required` and the exact terms (price, Base USDC asset, `payTo`) in the base64 `PAYMENT-REQUIRED` header:
+
+```bash
+curl -s -D - -o /dev/null -A 'curl/8.11.1' \
+  'https://minmax10.com/api/v1/korea/holidays-business-days?year=2027' \
+  | grep -i '^payment-required:' | cut -d' ' -f2- | tr -d '\r' | base64 -d
+echo
+```
+
+Step 2 — pay and read the answer (Node 18+, `@x402/fetch` + `viem`, a Base wallet holding USDC):
+
+```bash
+npm i @x402/fetch viem
+```
+
+```js
+// pay.mjs — X402_PRIVATE_KEY=0x… node pay.mjs
+import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+
+const signer = privateKeyToAccount(process.env.X402_PRIVATE_KEY);          // Base wallet with USDC
+const client = new x402Client().register("eip155:8453", new ExactEvmScheme(signer));
+const fetchWithPay = wrapFetchWithPayment(fetch, client);
+
+const res = await fetchWithPay("https://minmax10.com/api/v1/korea/holidays-business-days?year=2027");
+console.log(res.status, res.headers.get("payment-response"));               // PAYMENT-RESPONSE = settlement receipt
+console.log(await res.json());
+```
+
+Each call costs $0.002–$0.03 depending on the endpoint — see the table above. The payment is signed locally and settled on Base in USDC; there is no account and no API key. Invalid queries return `400` and are not settled.
+
+---
+
 ## Environment variables
 
 | Variable | Default | Meaning |
@@ -180,6 +222,7 @@ Security notes:
 - OpenAPI 3.1: <https://minmax10.com/openapi.json>
 - x402 manifest: <https://minmax10.com/.well-known/x402>
 - x402-list listing: <https://x402-list.com/services/answerpick-x402-api>
+- Glama listing: <https://glama.ai/mcp/servers/minmax10/korea-local-mcp>
 - $19 API Pass: <https://ansorpick.gumroad.com/l/korea-api-pass>
 - Contact: eddiehwang125@gmail.com
 
