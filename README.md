@@ -2,6 +2,7 @@
 
 [![AnswerPick x402 API on x402-list](https://x402-list.com/badge/answerpick-x402-api.svg?data=uptime)](https://x402-list.com/services/answerpick-x402-api?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 [![korea-local-mcp MCP server](https://glama.ai/mcp/servers/minmax10/korea-local-mcp/badges/score.svg)](https://glama.ai/mcp/servers/minmax10/korea-local-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/minmax10/korea-local-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-black)](https://modelcontextprotocol.io)
 
@@ -223,6 +224,7 @@ Security notes:
 - x402 manifest: <https://minmax10.com/.well-known/x402>
 - x402-list listing: <https://x402-list.com/services/answerpick-x402-api>
 - Glama listing: <https://glama.ai/mcp/servers/minmax10/korea-local-mcp>
+- mcpservers.org listing: <https://mcpservers.org/servers/minmax10/korea-local-mcp>
 - $19 API Pass: <https://ansorpick.gumroad.com/l/korea-api-pass>
 - Contact: eddiehwang125@gmail.com
 
